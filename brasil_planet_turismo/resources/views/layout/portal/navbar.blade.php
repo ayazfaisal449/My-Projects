@@ -1,0 +1,146 @@
+<!-- Google Translator CSS - DISABLED -->
+<!-- 
+<style>
+    iframe.VIpgJd-ZVi9od-ORHb-OEVmcd.skiptranslate {
+        display: none !important;
+    }
+
+    .goog-logo-link,
+    .goog-te-gadget span {
+        display: none !important;
+    }
+
+    #google_translate_element {
+        margin-bottom: 0;
+    }
+</style>
+-->
+<nav class="navbar navbar-main navbar-expand-lg position-sticky mt-4 top-1 px-3 mx-0 me-4 shadow-none border-radius-xl z-index-sticky" id="navbarBlur" data-scroll="true">
+    <div class="container-fluid py-1 px-3">
+        @yield('breadcrumb')
+        <button class="sidenav-toggles sidenav-toggler-inner d-xl-block btn p-0 me-2 ms-4" type="button" id="custom-sidenav-toggler" aria-label="Toggle navigation">
+            <span>
+                <span class="sidenav-toggler-line"></span>
+                <span class="sidenav-toggler-line"></span>
+                <span class="sidenav-toggler-line"></span>
+            </span>
+        </button>
+
+        <div class="collapse navbar-collapse mt-sm-0 mt-2" id="navbar">
+            <ul class="navbar-nav ms-auto justify-content-end d-flex align-items-center">
+                <li class="nav-item dropdown pe-2">
+                    <div class="form-group mb-0 me-2 w-100 w-md-auto" id="google_translate_element" style="min-width: 160px; display: none;"></div>
+                </li>
+                <li class="nav-item dropdown pe-2">
+                    <a class="nav-link text-body" id="notificationsDropdown" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                        <img src="{{ asset('portal/assets/images/notification.png') }}" alt="Notifications"/>
+                        <span class="position-absolute translate-middle badge rounded-pill bg-danger border border-white">2
+                            <span class="visually-hidden">unread notifications</span>
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end px-2 py-3" aria-labelledby="notificationsDropdown" style="box-shadow: -20px 20px 60px #00000029">
+                        <li>
+                            <div class="p-2">
+                                <h6>Notifications</h6>
+                                <p class="mb-0">You have 4 unread notifications</p>
+                            </div>
+                            <hr class="horizontal dark"/>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex py-2" href="#">
+                                <img src="{{ asset('portal/assets/img/team-4.jpg') }}" class="avatar avatar-sm me-3 rounded-circle" alt="User Image"/>
+                                <div>
+                                    <h6 class="text-sm font-weight-normal mb-1">
+                                        You received $100 from Henry
+                                    </h6>
+                                    <p class="text-xs text-secondary mb-0">
+                                        <i class="fa fa-clock me-1"></i> 07 Sep 2020
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex py-2" href="#">
+                                <img src="{{ asset('portal/assets/img/team-4.jpg') }}" class="avatar avatar-sm me-3 rounded-circle" alt="User Image"/>
+                                <div>
+                                    <h6 class="text-sm font-weight-normal mb-1">
+                                        You received $100 from Henry
+                                    </h6>
+                                    <p class="text-xs text-secondary mb-0">
+                                        <i class="fa fa-clock me-1"></i> 07 Sep 2020
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex py-2" href="#">
+                                <img src="{{ asset('portal/assets/img/team-4.jpg') }}" class="avatar avatar-sm me-3 rounded-circle" alt="User Image"/>
+                                <div>
+                                    <h6 class="text-sm font-weight-normal mb-1">
+                                        You received $100 from Henry
+                                    </h6>
+                                    <p class="text-xs text-secondary mb-0">
+                                        <i class="fa fa-clock me-1"></i> 07 Sep 2020
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex py-2" href="#">
+                                <img src="{{ asset('portal/assets/img/team-4.jpg') }}" class="avatar avatar-sm me-3 rounded-circle" alt="User Image"/>
+                                <div>
+                                    <h6 class="text-sm font-weight-normal mb-1">
+                                        You received $100 from Henry
+                                    </h6>
+                                    <p class="text-xs text-secondary mb-0">
+                                        <i class="fa fa-clock me-1"></i> 07 Sep 2020
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex py-2" href="#">
+                                <img src="{{ asset('portal/assets/img/team-4.jpg') }}" class="avatar avatar-sm me-3 rounded-circle" alt="User Image"/>
+                                <div>
+                                    <h6 class="text-sm font-weight-normal mb-1">
+                                        You received $100 from Henry
+                                    </h6>
+                                    <p class="text-xs text-secondary mb-0">
+                                        <i class="fa fa-clock me-1"></i> 07 Sep 2020
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <p class="text-info text-sm text-center text-decoration-underline mb-0">
+                                View More
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown d-flex align-items-center">
+                    <a class="nav-link d-flex align-items-center p-0" id="profileDropdown" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                        <img src="{{ auth()->user()->getUserPic() }}" class="avatar avatar-md rounded-circle" style="width: 40px; height: 40px" alt="Profile"/>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end px-2 py-3 pb-2" aria-labelledby="profileDropdown">
+                        <li class="mb-2">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="dropdown-item border-radius-md d-flex py-1">
+                                    <span class="my-auto">
+                                        <i class="fa fa-sign-out-alt me-2"></i>
+                                    </span>
+                                    <span class="d-flex flex-column justify-content-center">
+                                        <h6 class="text-sm font-weight-normal ms-1 mb-1">
+                                            <span class="font-weight-bold">Logout</span>
+                                        </h6>
+                                    </span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

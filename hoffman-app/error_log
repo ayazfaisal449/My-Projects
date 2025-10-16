@@ -1,0 +1,58 @@
+[27-Nov-2023 04:25:49 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:25:49 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:25:56 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:25:56 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:26:02 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:26:02 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:26:25 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:26:25 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:26:28 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:26:28 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:29:17 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:29:17 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:30:06 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:30:06 America/Boise] PHP Fatal error:  require_once(): Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:31:07 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:31:07 America/Boise] PHP Fatal error:  require_once(): Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:32:38 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 04:32:38 America/Boise] PHP Fatal error:  require_once(): Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:03:54 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:03:54 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php80/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:05:52 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:05:52 America/Boise] PHP Fatal error:  require_once(): Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:16:01 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:16:01 America/Boise] PHP Fatal error:  require_once(): Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:18:24 America/Boise] PHP Warning:  require_once(/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php): Failed to open stream: No such file or directory in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5
+[27-Nov-2023 05:18:24 America/Boise] PHP Fatal error:  Uncaught Error: Failed opening required '/home3/fwgggxmy/public_html/hoffman-app/vendor/composer/autoload_real.php' (include_path='.:/opt/cpanel/ea-php81/root/usr/share/pear') in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php:5
+Stack trace:
+#0 /home3/fwgggxmy/public_html/hoffman-app/artisan(18): require()
+#1 {main}
+  thrown in /home3/fwgggxmy/public_html/hoffman-app/vendor/autoload.php on line 5

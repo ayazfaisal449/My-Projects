@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="21.31" height="21.31" viewBox="0 0 21.31 21.31">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="path1170" d="M0-682.665H21.31v21.31H0Z" transform="translate(0 682.665)" fill="#2e5069"/>
+    </clipPath>
+  </defs>
+  <g id="g1164" transform="translate(0 682.665)">
+    <g id="g1166" transform="translate(0 -682.665)">
+      <g id="g1168" transform="translate(0 0)" clip-path="url(#clip-path)">
+        <g id="g1174" transform="translate(5.327 0.832)">
+          <path id="path1176" d="M0-165.339a5.327,5.327,0,0,1,5.327-5.327,5.327,5.327,0,0,1,5.327,5.327,5.327,5.327,0,0,1-5.327,5.327A5.327,5.327,0,0,1,0-165.339Z" transform="translate(0 170.666)" fill="none" stroke="#2e5069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+        </g>
+        <g id="g1178" transform="translate(8.782 19.437)">
+          <path id="path1180" d="M0-58.127A1.873,1.873,0,0,1,1.873-60a1.873,1.873,0,0,1,1.873,1.873Z" transform="translate(0 60)" fill="#2e5069"/>
+        </g>
+        <g id="g1182" transform="translate(5.327 15.982)">
+          <path id="path1184" d="M0-165.339a5.327,5.327,0,0,1,5.327-5.327,5.327,5.327,0,0,1,5.327,5.327" transform="translate(0 170.666)" fill="none" stroke="#2e5069" stroke-width="1.6"/>
+        </g>
+        <g id="g1186" transform="translate(0.832 11.487)">
+          <path id="path1188" d="M0-304.844a9.822,9.822,0,0,1,9.822-9.822,9.822,9.822,0,0,1,9.822,9.822" transform="translate(0 314.666)" fill="none" stroke="#2e5069" stroke-linejoin="round" stroke-width="1.6"/>
+        </g>
+        <g id="g1190" transform="translate(7.221 17.876)">
+          <path id="path1192" d="M-79.44-79.44-82-82" transform="translate(82 82)" fill="none" stroke="#2e5069" stroke-width="1.6"/>
+        </g>
+        <g id="g1194" transform="translate(11.487 17.876)">
+          <path id="path1196" d="M-80.732,0l-2.6,2.6" transform="translate(83.333)" fill="none" stroke="#2e5069" stroke-width="1.6"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

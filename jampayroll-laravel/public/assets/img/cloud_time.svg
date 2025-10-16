@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="119.931" height="79.587" viewBox="0 0 119.931 79.587">
+  <g id="Group_36786" data-name="Group 36786" transform="translate(-115 -464.5)">
+    <g id="Group_17172" data-name="Group 17172" transform="translate(-0.069 54.793)" opacity="0.6">
+      <path id="Path_15557" data-name="Path 15557" d="M172.4,41.423c-.892,0-1.774.048-2.647.132a39.488,39.488,0,0,0-58.91.313,26.892,26.892,0,1,0,0,52.895,39.484,39.484,0,0,0,58.91.313c.873.086,1.755.132,2.647.132a26.893,26.893,0,0,0,0-53.785Z" transform="translate(35.831 381.184)" fill="#04568d"/>
+      <path id="Path_15541" data-name="Path 15541" d="M163.719,40.221c-.809,0-1.609.043-2.4.12a35.81,35.81,0,0,0-53.423.284,24.388,24.388,0,1,0,0,47.968,35.807,35.807,0,0,0,53.423.284c.791.078,1.592.12,2.4.12a24.388,24.388,0,0,0,0-48.775Z" transform="translate(40.762 384.89)" fill="#0977c0"/>
+    </g>
+    <text id="_3_Hours" data-name="3 Hours" transform="translate(143 509.793)" fill="#fff" font-size="17" font-family="OpenSans-Bold, Open Sans" font-weight="700"><tspan x="0" y="0">3 Hours</tspan></text>
+  </g>
+</svg>

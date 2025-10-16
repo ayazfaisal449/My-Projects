@@ -1,0 +1,15 @@
+@extends('layouts.portal.master')
+@section('title')
+    Billing
+@endsection
+@section('type')
+    Hospital
+@endsection
+@section('style')
+@endsection
+@section('breadcrumb')
+@endsection
+@section('content')
+@endsection
+@section('script')
+@endsection

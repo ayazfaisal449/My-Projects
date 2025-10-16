@@ -1,0 +1,254 @@
+.main {
+    max-width: 200px;
+    width: 200px;
+  }
+
+  .has-search .form-control {
+    padding-left: 2.375rem;
+  }
+
+  .has-search .form-control-feedback {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    /* width: 2.375rem; */
+    padding-left: 15px;
+    height: 2.375rem;
+    line-height: 2.375rem;
+    text-align: center;
+    pointer-events: none;
+    color: #aaa;
+
+  }
+
+  .search:focus {
+    display: block;
+    border-bottom: 1px solid #aaa;
+    border-radius: 2px;
+  }
+
+
+
+  .height {
+
+    height: 100vh;
+  }
+
+  .form {
+
+    position: relative;
+  }
+
+  .form .fa-search {
+
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #9ca3af;
+
+  }
+
+  .form span {
+
+    position: absolute;
+    right: 17px;
+    top: 13px;
+    padding: 2px;
+    border-left: 1px solid #d1d5db;
+
+  }
+
+  .left-pan {
+    padding-left: 7px;
+  }
+
+  .left-pan i {
+
+    padding-left: 10px;
+  }
+
+  .form-input {
+
+    height: 55px;
+    text-indent: 33px;
+    border-radius: 10px;
+  }
+
+  .form-input:focus {
+
+    box-shadow: none;
+    border: none;
+  }
+
+  .card {
+    box-shadow: 0 4px 25px 1px rgb(0 0 0 / 5%), 0 1px 2px 1px rgb(0 0 0 / 6%);
+  }
+
+  .icon-shape {
+    width: 52px;
+    height: 39px;
+    background-position: center;
+    border-radius: 0.5rem;
+  }
+
+  .is-hidden {
+    display: none;
+  }
+  .card {
+    box-shadow: 0 4px 25px 1px rgb(0 0 0 / 5%), 0 1px 2px 1px rgb(0 0 0 / 6%);
+  }
+
+  .btn_base_color{
+    background: #01de98;
+  }
+  .btn_base_color:hover{
+    background: #48a587 !important;
+  }
+.modal-footer{
+    border-top: none !important;
+}
+
+/******  admin->clients->view->case*/
+.card .userprofile {
+    background: url(https://rvs-profile-card-component-main.netlify.app/images/bg-pattern-card.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 85px;
+}
+.card .casemanager_profile {
+    background: #ffffff;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 85px;
+}
+.card .profilebody {
+    height: 40%;
+    position: relative;
+    width: 100%;
+    border-bottom: 1px solid #80808042;
+    padding-bottom: 10px;
+}
+.card .profilebody::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    background: white;
+    transform: translate(-50%, 0);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+.card .profilebody::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    background: url(https://rvs-profile-card-component-main.netlify.app/images/image-victor.jpg) white;
+    transform: translate(-50%, 0);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+.card .profilebody2 {
+    height: 40%;
+    position: relative;
+    width: 100%;
+    border-bottom: 1px solid #80808042;
+    padding-bottom: 10px;
+}
+.card .profilebody2::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    background: white;
+    transform: translate(-50%, 0);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+.card .profilebody2::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    background: url('/backend/assets/img/team-5.jpg') white;
+    transform: translate(-50%, 0);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+/* #imageUpload {
+    display: none;
+  } */
+  #DeliverablesUpload {
+    /* display: none; */
+  }
+  #signedUpload {
+    display: none;
+  }
+
+  #profileImage {
+    cursor: pointer;
+  }
+  #profileImage {
+    cursor: pointer;
+  }
+
+  #profile-container {
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    border-radius: 50%;
+  }
+
+  #profile-container img {
+    width: 180px;
+    height: 180px;
+  }
+  a:hover {
+    text-decoration: none !important;
+  }
+
+  .custom_height{
+    height: 100%;
+  }
+  .borad_icon_img{
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+  }
+  .card_custom_height{
+    min-height: 400px;
+  }
+  .avatar_custom{
+    width: 35px !important;
+    height: 35px !important;
+  }
+  .edit_square{
+    font-size: 20px;
+  }
+.customCheckhead{
+    padding: 9px !important;
+    margin-top: -3px !important;
+    margin-right: 5px !important;
+}
+.navycolor{
+  color: #000080;
+}
+.btn{
+    font-size: 10px !important;
+}

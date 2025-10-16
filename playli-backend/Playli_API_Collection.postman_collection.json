@@ -1,0 +1,2654 @@
+{
+	"info": {
+		"_postman_id": "playli-api-collection",
+		"name": "Playli API Collection",
+		"description": "Complete API collection for Playli sports platform",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Auto-save user token if login successful",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.success && jsonData.data && jsonData.data.token) {",
+									"        pm.environment.set('user_token', jsonData.data.token);",
+									"        console.log('✅ User token automatically saved to environment');",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Admin Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@playli.com\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Auto-save admin token if login successful",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.success && jsonData.data && jsonData.data.token) {",
+									"        pm.environment.set('admin_token', jsonData.data.token);",
+									"        console.log('✅ Admin token automatically saved to environment');",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout"]
+						}
+					}
+				},
+				{
+					"name": "Get User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/user",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "user"]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/refresh",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "refresh"]
+						}
+					}
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/forgot-password",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "forgot-password"]
+						}
+					}
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"reset_token_here\",\n    \"email\": \"john@example.com\",\n    \"password\": \"newpassword123\",\n    \"password_confirmation\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/reset-password",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "reset-password"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Sport Types",
+			"item": [
+				{
+					"name": "Get All Sport Types",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/sport-types",
+							"host": ["{{base_url}}"],
+							"path": ["api", "sport-types"]
+						}
+					}
+				},
+				{
+					"name": "Get Popular Sport Types",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/sport-types/popular",
+							"host": ["{{base_url}}"],
+							"path": ["api", "sport-types", "popular"]
+						}
+					}
+				},
+				{
+					"name": "Get Sport Type by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/sport-types/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "sport-types", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Profile",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe Updated\",\n    \"email\": \"john.updated@example.com\",\n    \"phone\": \"+1234567890\",\n    \"age\": 28,\n    \"gender\": \"male\",\n    \"bio\": \"Updated bio\",\n    \"location\": \"New York, NY\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"zip\": \"10001\",\n    \"skill_level\": \"intermediate\",\n    \"sport_type_ids\": [1, 2],\n    \"preferences\": {\n        \"notifications\": true,\n        \"email_updates\": false,\n        \"privacy_level\": \"friends_only\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile Picture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "profile_picture",
+									"type": "file",
+									"src": "/path/to/profile-picture.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/profile/picture",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "profile", "picture"]
+						}
+					}
+				},
+				{
+					"name": "Update Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"current_password\": \"oldpassword123\",\n    \"new_password\": \"NewPassword123!\",\n    \"new_password_confirmation\": \"NewPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/password",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "password"]
+						}
+					}
+				},
+				{
+					"name": "Delete Account",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/account",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "account"]
+						}
+					}
+				},
+				{
+					"name": "Get Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/statistics",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "statistics"]
+						}
+					}
+				},
+				{
+					"name": "Get User Teams",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams"]
+						}
+					}
+				},
+				{
+					"name": "Get User Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Events",
+			"item": [
+				{
+					"name": "Get Events Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "dashboard"]
+						}
+					}
+				},
+				{
+					"name": "Get My Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/my-events",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "my-events"]
+						}
+					}
+				},
+				{
+					"name": "Get Participating Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/participating",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "participating"]
+						}
+					}
+				},
+				{
+					"name": "Get Requested Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/requested",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "requested"]
+						}
+					}
+				},
+				{
+					"name": "Get Received Invitations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/received-invitations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "received-invitations"]
+						}
+					}
+				},
+				{
+					"name": "Get All Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events"]
+						}
+					}
+				},
+				{
+					"name": "Get Event by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Football Match\",\n    \"sport_type_id\": 1,\n    \"description\": \"Weekly football match for all skill levels\",\n    \"visibility\": \"public\",\n    \"location\": \"Central Park Football Field\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"country\": \"USA\",\n    \"zipcode\": \"10001\",\n    \"age_range\": \"18-35\",\n    \"gender\": \"any\",\n    \"team_id\": null,\n    \"member_invitation\": false,\n    \"timezone\": \"America/New_York\",\n    \"starts_at\": \"2024-02-15 18:00:00\",\n    \"ends_at\": \"2024-02-15 20:00:00\",\n    \"event_time\": \"2024-02-15 18:00:00\",\n    \"max_participants\": 22,\n    \"requires_approval\": false,\n    \"price\": 0,\n    \"currency\": \"USD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/events",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events"]
+						}
+					}
+				},
+				{
+					"name": "Update Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Football Match\",\n    \"sport_type_id\": 1,\n    \"description\": \"Updated weekly football match for all skill levels\",\n    \"visibility\": \"public\",\n    \"location\": \"Updated Central Park Football Field\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"country\": \"USA\",\n    \"zipcode\": \"10001\",\n    \"age_range\": \"18-35\",\n    \"gender\": \"any\",\n    \"team_id\": null,\n    \"member_invitation\": false,\n    \"timezone\": \"America/New_York\",\n    \"starts_at\": \"2024-02-15 19:00:00\",\n    \"ends_at\": \"2024-02-15 21:00:00\",\n    \"event_time\": \"2024-02-15 19:00:00\",\n    \"max_participants\": 24,\n    \"requires_approval\": true,\n    \"price\": 5,\n    \"currency\": \"USD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Join Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/join",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "join"]
+						}
+					}
+				},
+				{
+					"name": "Cancel Event Participation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/cancel",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "cancel"]
+						}
+					}
+				},
+				{
+					"name": "Delete Event",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1"]
+						}
+					}
+				},
+				{
+					"name": "Boost Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"boost_plan_id\": 1,\n    \"duration_days\": 7\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/boost",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "boost"]
+						}
+					}
+				},
+				{
+					"name": "Get Event Participants",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/participants",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "participants"]
+						}
+					}
+				},
+				{
+					"name": "Get Pending Requests",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/pending-requests",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "pending-requests"]
+						}
+					}
+				},
+				{
+					"name": "Accept Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/participants/2/accept",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "participants", "2", "accept"]
+						}
+					}
+				},
+				{
+					"name": "Reject Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/participants/2/reject",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "participants", "2", "reject"]
+						}
+					}
+				},
+				{
+					"name": "Remove Participant",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/participants/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "participants", "2"]
+						}
+					}
+				},
+				{
+					"name": "Invite Users to Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_ids\": [2, 3, 4],\n    \"message\": \"You're invited to join our private event!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/invite-users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "invite-users"]
+						}
+					}
+				},
+				{
+					"name": "Get Event Invitations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/invitations?status=pending",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "invitations"],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Accept Event Invitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/invitations/1/accept",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "invitations", "1", "accept"]
+						}
+					}
+				},
+				{
+					"name": "Reject Event Invitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"reason\": \"I'm busy that day\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/invitations/1/reject",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "invitations", "1", "reject"]
+						}
+					}
+				},
+				{
+					"name": "Cancel Event Invitation",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/invitations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "invitations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Resend Event Invitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/events/1/invitations/1/resend",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "events", "1", "invitations", "1", "resend"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Teams",
+			"item": [
+				{
+					"name": "Get My Teams",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams"]
+						}
+					}
+				},
+				{
+					"name": "Get Invited Players",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/invited-players",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "invited-players"]
+						}
+					}
+				},
+				{
+					"name": "Get Teams for Matches",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/for-matches",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "for-matches"]
+						}
+					}
+				},
+				{
+					"name": "Get Received Invitations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/received-invitations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "received-invitations"]
+						}
+					}
+				},
+				{
+					"name": "Get Team by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Team Alpha\",\n    \"description\": \"A great football team\",\n    \"sport_type_id\": 1,\n    \"location\": \"New York\",\n    \"max_members\": 15\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/teams",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams"]
+						}
+					}
+				},
+				{
+					"name": "Update Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Team Alpha Updated\",\n    \"description\": \"Updated team description\",\n    \"location\": \"Brooklyn\",\n    \"sport_type_id\": 1,\n    \"max_members\": 15,\n    \"is_public\": true,\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"zip\": \"10001\",\n    \"skill_level\": \"intermediate\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Invite Users to Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_ids\": [2, 3, 4],\n    \"message\": \"Join our team!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/invite",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "invite"]
+						}
+					}
+				},
+				{
+					"name": "Accept Team Invitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/invitations/1/accept",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "invitations", "1", "accept"]
+						}
+					}
+				},
+				{
+					"name": "Reject Team Invitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/invitations/1/reject",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "invitations", "1", "reject"]
+						}
+					}
+				},
+				{
+					"name": "Record Match Result",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"opponent_team_id\": 2,\n    \"our_score\": 3,\n    \"opponent_score\": 1,\n    \"match_date\": \"2024-01-15\",\n    \"notes\": \"Great match!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/matches",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "matches"]
+						}
+					}
+				},
+				{
+					"name": "Get Match History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/matches",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "matches"]
+						}
+					}
+				},
+				{
+					"name": "Get Internal Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/internal-events",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "internal-events"]
+						}
+					}
+				},
+				{
+					"name": "Create Internal Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Team Practice\",\n    \"description\": \"Weekly practice session\",\n    \"date\": \"2024-01-20\",\n    \"time\": \"19:00\",\n    \"location\": \"Team Field\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/internal-events",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "internal-events"]
+						}
+					}
+				},
+				{
+					"name": "Respond to Internal Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"response\": \"attending\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/teams/1/internal-events/1/respond",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "teams", "1", "internal-events", "1", "respond"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Boost Plans",
+			"item": [
+				{
+					"name": "Get Boost Plans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/boost-plans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "boost-plans"]
+						}
+					}
+				},
+				{
+					"name": "Get Boost Plan by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/boost-plans/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "boost-plans", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Admin Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "dashboard"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Get Sport Types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/sport-types",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "sport-types"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Create Sport Type",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Basketball",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Basketball sport",
+									"type": "text"
+								},
+								{
+									"key": "icon",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "is_active",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/sport-types",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "sport-types"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Update Sport Type",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Basketball Updated",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Updated basketball description",
+									"type": "text"
+								},
+								{
+									"key": "icon",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "is_active",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/sport-types/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "sport-types", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Delete Sport Type",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/sport-types/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "sport-types", "1"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Get Pending Sport Types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/sport-types/pending-approval",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "sport-types", "pending-approval"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Approve Sport Type",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/sport-types/1/approve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "sport-types", "1", "approve"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Get Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users"]
+						}
+					}
+				},
+				{
+					"name": "Admin - Get Boost Plans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/boost-plans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "boost-plans"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Management",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management?search=&status=&per_page=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management"],
+							"query": [
+								{
+									"key": "search",
+									"value": ""
+								},
+								{
+									"key": "status",
+									"value": ""
+								},
+								{
+									"key": "per_page",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/statistics",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "statistics"]
+						}
+					}
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Jane Smith\",\n    \"email\": \"jane@example.com\",\n    \"age\": 25,\n    \"gender\": \"female\",\n    \"skill_level\": \"intermediate\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"zip\": \"10001\",\n    \"sport_type_ids\": [1, 2]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management"]
+						}
+					}
+				},
+				{
+					"name": "Get User Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Jane Smith Updated\",\n    \"email\": \"jane.updated@example.com\",\n    \"age\": 26,\n    \"gender\": \"female\",\n    \"city\": \"Brooklyn\",\n    \"state\": \"NY\",\n    \"zip\": \"11201\",\n    \"skill_level\": \"advanced\",\n    \"is_active\": true,\n    \"sport_type_ids\": [1, 2, 3]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Activate User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/1/activate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "1", "activate"]
+						}
+					}
+				},
+				{
+					"name": "Deactivate User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/1/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "1", "deactivate"]
+						}
+					}
+				},
+				{
+					"name": "Reset User Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/1/reset-password",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "1", "reset-password"]
+						}
+					}
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/user-management/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "user-management", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Get My Reports",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports?status=&reason=&type=&per_page=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports"],
+							"query": [
+								{
+									"key": "status",
+									"value": ""
+								},
+								{
+									"key": "reason",
+									"value": ""
+								},
+								{
+									"key": "type",
+									"value": ""
+								},
+								{
+									"key": "per_page",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Report Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/statistics",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "statistics"]
+						}
+					}
+				},
+				{
+					"name": "Get Reportable Items - Events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/reportable-items?type=event&search=",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "reportable-items"],
+							"query": [
+								{
+									"key": "type",
+									"value": "event"
+								},
+								{
+									"key": "search",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Reportable Items - Teams",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/reportable-items?type=team&search=",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "reportable-items"],
+							"query": [
+								{
+									"key": "type",
+									"value": "team"
+								},
+								{
+									"key": "search",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Reportable Items - Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/reportable-items?type=user&search=",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "reportable-items"],
+							"query": [
+								{
+									"key": "type",
+									"value": "user"
+								},
+								{
+									"key": "search",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Reportable Items - Organizers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/reportable-items?type=organizer&search=",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "reportable-items"],
+							"query": [
+								{
+									"key": "type",
+									"value": "organizer"
+								},
+								{
+									"key": "search",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Submit Report - Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"report_type\": \"event\",\n    \"reportable_type\": \"App\\\\Models\\\\Event\",\n    \"reportable_id\": 1,\n    \"reason\": \"inappropriate_content\",\n    \"comment\": \"This event contains inappropriate content and should be reviewed.\",\n    \"description\": \"Additional details about the issue...\",\n    \"evidence\": [\"screenshot_url_1\", \"screenshot_url_2\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/reports",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports"]
+						}
+					}
+				},
+				{
+					"name": "Submit Report - Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"report_type\": \"team\",\n    \"reportable_type\": \"App\\\\Models\\\\Team\",\n    \"reportable_id\": 1,\n    \"reason\": \"spam\",\n    \"comment\": \"This team is spamming the platform with fake content.\",\n    \"description\": \"The team has been creating multiple fake accounts and events.\",\n    \"evidence\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/reports",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports"]
+						}
+					}
+				},
+				{
+					"name": "Submit Report - User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"report_type\": \"user\",\n    \"reportable_type\": \"App\\\\Models\\\\User\",\n    \"reportable_id\": 2,\n    \"reason\": \"harassment\",\n    \"comment\": \"This user has been harassing other members in the chat.\",\n    \"description\": \"Multiple users have complained about this person's behavior.\",\n    \"evidence\": [\"chat_screenshot_1\", \"chat_screenshot_2\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/reports",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports"]
+						}
+					}
+				},
+				{
+					"name": "Submit Report - Organizer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"report_type\": \"organizer\",\n    \"reportable_type\": \"App\\\\Models\\\\User\",\n    \"reportable_id\": 3,\n    \"reason\": \"fake_event\",\n    \"comment\": \"This organizer is creating fake events to scam participants.\",\n    \"description\": \"The events are fake and the organizer is collecting money without providing the service.\",\n    \"evidence\": [\"payment_screenshot\", \"fake_event_details\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/reports",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports"]
+						}
+					}
+				},
+				{
+					"name": "Get Report Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Report",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"reason\": \"spam\",\n    \"comment\": \"Updated comment with more details about the issue.\",\n    \"description\": \"Updated description with additional information.\",\n    \"evidence\": [\"new_evidence_1\", \"new_evidence_2\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Delete Report",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/reports/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "reports", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Chat",
+			"item": [
+				{
+					"name": "Get Chat Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "dashboard"]
+						}
+					}
+				},
+				{
+					"name": "Get Chat Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/statistics",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "statistics"]
+						}
+					}
+				},
+				{
+					"name": "Get Conversations by Type - Individual",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/conversations/individual",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "conversations", "individual"]
+						}
+					}
+				},
+				{
+					"name": "Get Conversations by Type - Event",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/conversations/event",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "conversations", "event"]
+						}
+					}
+				},
+				{
+					"name": "Get Conversations by Type - Team",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/conversations/team",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "conversations", "team"]
+						}
+					}
+				},
+				{
+					"name": "Get Conversation with Messages",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/conversations/1/messages",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "conversations", "1", "messages"]
+						}
+					}
+				},
+				{
+					"name": "Get Available Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/available-users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "available-users"]
+						}
+					}
+				},
+				{
+					"name": "Get or Create Individual Conversation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/individual/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "individual", "2"]
+						}
+					}
+				},
+				{
+					"name": "Archive Conversation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/conversations/1/archive",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "conversations", "1", "archive"]
+						}
+					}
+				},
+				{
+					"name": "Unarchive Conversation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/conversations/1/unarchive",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "conversations", "1", "unarchive"]
+						}
+					}
+				},
+				{
+					"name": "Get or Create Event Conversation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/events/1/conversation",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "events", "1", "conversation"]
+						}
+					}
+				},
+				{
+					"name": "Get or Create Team Conversation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/chat/teams/1/conversation",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "chat", "teams", "1", "conversation"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Conversations",
+			"item": [
+				{
+					"name": "Get All Conversations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations?type=&per_page=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations"],
+							"query": [
+								{
+									"key": "type",
+									"value": ""
+								},
+								{
+									"key": "per_page",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Conversation Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Conversation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"group\",\n    \"title\": \"Team Discussion\",\n    \"participant_ids\": [2, 3, 4]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations"]
+						}
+					}
+				},
+				{
+					"name": "Update Conversation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Team Discussion\",\n    \"type\": \"group\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Add Participants to Conversation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_ids\": [5, 6]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/participants",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "participants"]
+						}
+					}
+				},
+				{
+					"name": "Remove Participant from Conversation",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/participants/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "participants", "2"]
+						}
+					}
+				},
+				{
+					"name": "Leave Conversation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/leave",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "leave"]
+						}
+					}
+				},
+				{
+					"name": "Get Conversation Participants",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/participants",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "participants"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Messages",
+			"item": [
+				{
+					"name": "Get Messages in Conversation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages?per_page=50&page=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages"],
+							"query": [
+								{
+									"key": "per_page",
+									"value": "50"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Message Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages", "1"]
+						}
+					}
+				},
+				{
+					"name": "Send Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"Hello everyone! How's the team doing?\",\n    \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages"]
+						}
+					}
+				},
+				{
+					"name": "Send Message with Attachment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"Check out this image!\",\n    \"message_type\": \"image\",\n    \"attachments\": [\n        {\n            \"type\": \"image\",\n            \"url\": \"https://example.com/image.jpg\",\n            \"filename\": \"team_photo.jpg\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages"]
+						}
+					}
+				},
+				{
+					"name": "Update Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"Updated message content\",\n    \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages/1/update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages", "1", "update"]
+						}
+					}
+				},
+				{
+					"name": "Delete Message",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages", "1"]
+						}
+					}
+				},
+				{
+					"name": "Mark Message as Read",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages/1/read",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages", "1", "read"]
+						}
+					}
+				},
+				{
+					"name": "Mark All Messages as Read",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages/mark-all-read",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages", "mark-all-read"]
+						}
+					}
+				},
+				{
+					"name": "Get Unread Count",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/conversations/1/messages/unread-count",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "conversations", "1", "messages", "unread-count"]
+						}
+					}
+				},
+				{
+					"name": "Search Messages",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/messages/search?query=football&conversation_id=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "messages", "search"],
+							"query": [
+								{
+									"key": "query",
+									"value": "football"
+								},
+								{
+									"key": "conversation_id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Messages in Specific Conversation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/messages/search/1?query=team",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "messages", "search", "1"],
+							"query": [
+								{
+									"key": "query",
+									"value": "team"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Total Unread Count",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/messages/total-unread-count",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "messages", "total-unread-count"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Test",
+			"item": [
+				{
+					"name": "API Test",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/test",
+							"host": ["{{base_url}}"],
+							"path": ["api", "test"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-set token based on endpoint",
+					"var url = pm.request.url.toString();",
+					"if (url.includes('/api/admin/')) {",
+					"    // Admin endpoint - use admin token",
+					"    var adminToken = pm.environment.get('admin_token');",
+					"    if (adminToken) {",
+					"        pm.request.headers.add({",
+					"            key: 'Authorization',",
+					"            value: 'Bearer ' + adminToken",
+					"        });",
+					"    }",
+					"} else if (url.includes('/api/user/') || url.includes('/api/auth/')) {",
+					"    // User endpoint - use user token",
+					"    var userToken = pm.environment.get('user_token');",
+					"    if (userToken) {",
+					"        pm.request.headers.add({",
+					"            key: 'Authorization',",
+					"            value: 'Bearer ' + userToken",
+					"        });",
+					"    }",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "user_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

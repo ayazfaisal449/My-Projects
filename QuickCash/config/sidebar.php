@@ -1,0 +1,136 @@
+<?php
+return [
+    'client' => [
+        [
+            'route'          => 'client.dashboard.index',
+            'active_pattern' => 'client.dashboard.*',
+            'icon_active'    => 'portal/assets/images/dashboard (2).png',
+            'icon_inactive'  => 'portal/assets/images/dashboard-dark.png', // Assuming same icon for active/inactive
+            'text'           => 'Dashboard',
+        ],
+        [
+            'route'          => 'client.brokers.index',
+            'active_pattern' => 'client.brokers.*',
+            'icon_active'    => 'portal/assets/images/brokerage-active.png',
+            'icon_inactive'  => 'portal/assets/images/broker.png',
+            'text'           => 'Brokers',
+        ],
+        [
+            'route'          => 'client.invoices.index',
+            'active_pattern' => 'client.invoices.*',
+            'icon_active'    => 'portal/assets/images/invoice-active.png',
+            'icon_inactive'  => 'portal/assets/images/invoice.png',
+            'text'           => 'Invoices',
+        ],
+        [
+            'route'          => 'client.payments.index',
+            'active_pattern' => 'client.payments.*',
+            'icon_active'    => 'portal/assets/images/payment-active.png',
+            'icon_inactive'  => 'portal/assets/images/payments.png',
+            'text'           => 'Payments',
+        ],
+        [
+            'route'          => 'client.documents.index',
+            'active_pattern' => 'client.documents.*',
+            'icon_active'    => 'portal/assets/images/document-active.png',
+            'icon_inactive'  => 'portal/assets/images/order-icon.png',
+            'text'           => 'Documents',
+        ],
+        [
+            'route'          => 'client.communication.index',
+            'active_pattern' => 'client.communication.*',
+            'icon_active'    => 'portal/assets/images/chat-active.png',
+            'icon_inactive'  => 'portal/assets/images/chat.png',
+            'text'           => 'Communication',
+        ],
+        [
+            'route'          => 'client.reporting.index',
+            'active_pattern' => 'client.reporting.*',
+            'icon_active'    => 'portal/assets/images/report-active.png',
+            'icon_inactive'  => 'portal/assets/images/report.png',
+            'text'           => 'Reporting',
+        ],
+        [
+            'route'          => 'client.profile.view',
+            'active_pattern' => 'client.profile.*',
+            'icon_active'    => 'portal/assets/images/settings-active.png',
+            'icon_inactive'  => 'portal/assets/images/settings-icon.png',
+            'text'           => 'Settings',
+        ],
+    ],
+
+    'admin'  => [
+        [
+            'route'          => 'admin.dashboard.index',
+            'active_pattern' => 'admin.dashboard*',
+            'icon_active'    => 'portal/assets/images/dashboard (2).png',
+            'icon_inactive'  => 'portal/assets/images/dashboard-dark.png', // Assuming same
+            'text'           => 'Dashboard',
+        ],
+        [
+            'route'          => 'admin.connections.requests.index',
+            'active_pattern' => 'admin.connections.requests*',
+            'icon_active'    => 'portal/assets/images/connection-request-active.png',
+            'icon_inactive'  => 'portal/assets/images/connection-request.png',
+            'icon'           => 'portal/assets/images/connection-request.png',
+            'text'           => 'Connection Requests',
+        ],
+        [
+            'route'          => 'admin.invoices.index',
+            'active_pattern' => 'admin.invoices*',
+            'icon_active'    => 'portal/assets/images/invoice-active.png',
+            'icon_inactive'  => 'portal/assets/images/invoice.png',
+            'icon'           => 'portal/assets/images/invoice.png',
+            'text'           => 'Invoices',
+        ],
+        [
+            'route'          => 'admin.clients.index',
+            'active_pattern' => 'admin.clients*',
+            'icon_active'    => 'portal/assets/images/client-active.png',
+            'icon_inactive'  => 'portal/assets/images/clients.png',
+            'icon'           => 'portal/assets/images/clients.png',
+            'text'           => 'Clients',
+        ],
+        [
+            'route'          => 'admin.payments.index',
+            'active_pattern' => 'admin.payments*',
+            'icon_active'    => 'portal/assets/images/payment-active.png',
+            'icon_inactive'  => 'portal/assets/images/payments.png',
+            'icon'           => 'portal/assets/images/payments.png',
+            'text'           => 'Payments',
+        ],
+        [
+            'route'          => 'admin.documents.index',
+            'active_pattern' => 'admin.documents*',
+            'icon_active'    => 'portal/assets/images/document-active.png',
+            'icon_inactive'  => 'portal/assets/images/order-icon.png',
+            'icon'           => 'portal/assets/images/order-icon.png',
+            'text'           => 'Documents',
+        ],
+        [
+            'route'          => 'admin.communication.index',
+            'active_pattern' => 'admin.communication*',
+            'icon_active'    => 'portal/assets/images/chat-active.png',
+            'icon_inactive'  => 'portal/assets/images/chat.png',
+            'icon'           => 'portal/assets/images/chat.png',
+            'text'           => 'Communication',
+        ],
+        [
+            'route'          => 'admin.reporting.invoices',
+            'active_pattern' => 'admin.reporting*',
+            'icon'           => 'portal/assets/images/report.png',
+            'icon_active'    => 'portal/assets/images/report-active.png',
+            'icon_inactive'  => 'portal/assets/images/report.png',
+            'text'           => 'Reporting',
+        ],
+        [
+            'route'          => 'admin.profile.view',
+            'active_pattern' => 'admin.profile*',
+            'icon_active'    => 'portal/assets/images/settings-active.png',
+            'icon_inactive'  => 'portal/assets/images/settings-icon.png',
+            'icon'           => 'portal/assets/images/settings-icon.png',
+            'text'           => 'Settings',
+        ],
+    ],
+
+];

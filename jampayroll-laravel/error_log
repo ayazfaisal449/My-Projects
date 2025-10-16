@@ -1,0 +1,4 @@
+[03-Mar-2025 05:21:21 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasRoles" not found in /home3/fwgggxmy/public_html/jampayroll/app/Models/User.php on line 12
+[03-Mar-2025 05:21:56 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasRoles" not found in /home3/fwgggxmy/public_html/jampayroll/app/Models/User.php on line 12
+[03-Mar-2025 05:24:34 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasRoles" not found in /home3/fwgggxmy/public_html/jampayroll/app/Models/User.php on line 12
+[03-Mar-2025 05:24:57 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasRoles" not found in /home3/fwgggxmy/public_html/jampayroll/app/Models/User.php on line 12

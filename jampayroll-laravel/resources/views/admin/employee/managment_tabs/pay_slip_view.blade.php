@@ -1,0 +1,216 @@
+@extends('admin.layouts.app')
+@section('page_heading','Pay Slipss')
+@section('content')
+<div class="container-fluid py-2">
+    {{-- List <span class="text-xxs"><i class="fa-solid fa-circle fa-xs"></i> John Smith</span> --}}
+    <div class="row mt-1">
+        <div class="col-12">
+            <div class="card">
+                <div class="row px-5"> 
+                    <div class="col-9 my-2">
+                        <img src="{{ asset('assets/img/small-logos/logo.png') }}" style="height: 90%;width: 14%;" class="my-2" alt="main_logo">
+                    </div>
+                    <div class="col-3 my-2">
+                        <h6 class="my-2">TRN:1234567890</h6>
+                    </div>
+                    <div class="col-8">
+                        <div>
+                            42 Decarteret Rd,test town
+                        </div>
+                        <div>
+                            Manchester,Mandeville PO
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <h6>
+                            Pay Stub Details:
+                        </h6>
+                        <div class="px-3">
+                            <div class="table-responsive table-borderless">
+                                <table class="table">
+
+                                    <tr>
+                                        <td class="text-bold">PAY DATE:</td>
+                                        <td class="text-bold">12-03-2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-bold">NET PAY:</td>
+                                        <td class="text-bold text-success">$ 4,371.67</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="text-dark px-5">
+                    Employee Details
+                </h5>
+                <div class="row my-2 px-5">
+                    <div class="card border shadow-none">
+                        <div class="card-body">
+                            <div class="card shadow-none bg-lightgreen">
+                                <div class="card-body">
+                                    <div class="card p-4">
+                                        <div class="">
+
+                                            <div class="row  py-2">
+                                                <div class="col-8 text-bold">Name:</div>
+                                                <div class="col-4 text-normal">John Doe</div>
+                                            </div>
+                                            <div class="row py-2">
+                                                <div class="col-8 text-bold">Email:</div>
+                                                <div class="col-4 text-normal">john@gmail.com</div>
+                                            </div>
+                                            <div class="row py-2">
+                                                <div class="col-8 text-bold">Contact:</div>
+                                                <div class="col-4 text-normal">123-456-789</div>
+                                            </div>
+                                            <div class="row py-2">
+                                                <div class="col-8 text-bold">Address:</div>
+                                                <div class="col-4 text-normal">42 Decarteret Rd, test town <br> Manchester, Mandeville PO</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="text-dark px-5 mt-4">
+                    Salary Details
+                </h5>
+                <div class="row my-2 px-5">
+                    <div class="card border shadow-none">
+                        <div class="card-body">
+                            <div class="card shadow-none bg-lightgreen">
+                                <div class="card-body ">
+                                    <div class="row px-4">
+                                        <div class="col-4 text-bold px-2">Pay</div>
+                                        <div class="col-4 text-bold">Current Salary</div>
+                                        <div class="col-4 text-bold">Year To Date</div>
+                                    </div>
+                                    <div class="card p-4">
+                                        <div class="">
+
+                                            <div class="row  py-2">
+                                                <div class="col-4 text-normal">Salary</div>
+                                                <div class="col-4 text-bold text-success">$ 4,371.67</div>
+                                                <div class="col-4 text-bold text-success">$ 4,371.67</div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="text-dark px-5 mt-4">
+                    Tax Details
+                </h5>
+                <div class="row my-2 px-5">
+                    <div class="card border shadow-none">
+                        <div class="card-body">
+                            <div class="card shadow-none bg-lightgreen">
+                                <div class="card-body ">
+                                    <div class="row px-4">
+                                        <div class="col-4 text-bold px-2">Tax Name</div>
+                                        <div class="col-4 text-bold">Amount</div>
+                                        <div class="col-4 text-bold">Year To Date</div>
+                                    </div>
+                                    <div class="card p-4">
+                                        <div class="">
+
+                                            <div class="row  py-2">
+                                                <div class="col-4 text-normal">Income Tax</div>
+                                                <div class="col-4 text-bold text-success">$ 4,371.67</div>
+                                                <div class="col-4 text-bold text-success">$ 4,371.67</div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="text-dark px-5 mt-4">
+                    Deduction Details
+                </h5>
+                <div class="row my-2 px-5">
+                    <div class="card border shadow-none">
+                        <div class="card-body">
+                            <div class="card shadow-none bg-lightgreen">
+                                <div class="card-body ">
+                                    <div class="row px-4">
+                                        <div class="col-4 text-bold px-2">Deduction Name</div>
+                                        <div class="col-4 text-bold">Amount</div>
+                                        <div class="col-4 text-bold">Year To Date</div>
+                                    </div>
+                                    <div class="card p-4">
+                                        <div class="">
+
+                                            <div class="row  py-2">
+                                                <div class="col-4 text-normal">Medical</div>
+                                                <div class="col-4 text-bold text-success">$ 4,371.67</div>
+                                                <div class="col-4 text-bold text-success">$ 4,371.67</div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="text-dark px-5 mt-4">
+                    Summary
+                </h5>
+                <div class="row my-2 px-5">
+                    <div class="card border shadow-none">
+                        <div class="card-body">
+                            <div class="card shadow-none bg-lightgreen">
+                                <div class="card-body ">
+                                    <div class="card shadow-none">
+                                        <div class="row px-4 py-2">
+                                            <div class="col-8">Total Pay</div>
+                                            <div class="col-4">$ 41,041.67</div>
+                                        </div>
+                                        <div class="row px-4 py-2">
+                                            <div class="col-8">Total Taxes</div>
+                                            <div class="col-4">$ 11,402.80</div>
+                                        </div>
+                                        <div class="row px-4 py-2">
+                                            <div class="col-8">Total Deductions</div>
+                                            <div class="col-4">$ 2,803.90</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class=" px-5 py-2">
+                            <div class="border border-success"></div>
+                        </div>
+                        <div class="row px-6 mb-4 mt-2">
+                            <div class="col-8 px-4">
+                                Net Pay
+                            </div>
+                            <div class="col-4 text-success">
+                                $ 2,683
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@endsection
+@section('scripts')
+
+@endsection
